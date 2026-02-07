@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Interview - Start</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <div class="header">
+          <div class="brand">
+            <div class="logo">AI</div>
+            <div>
+              <h1>AI Interview Agent</h1>
+              <div class="muted">Simulate structured interviews with adaptive questions</div>
+            </div>
+          </div>
+        </div>
+
+        {% if error %}
+        <div class="card" style="margin-bottom:12px;background:#2b1111;color:#ffd2d2">
+          {{ error }}
+        </div>
+        {% endif %}
+
+        <form action="/start" method="post">
+          <div class="grid">
+            <div>
+              <div class="form-row">
+                <label for="candidate_name">Candidate Name</label>
+                <input type="text" id="candidate_name" name="candidate_name" required />
+              </div>
+
+              <div class="form-row">
+                <label for="role">Role</label>
+                <input type="text" id="role" name="role" required />
+              </div>
+
+              <div class="form-row">
+                <label for="resume_summary">Resume Summary (optional)</label>
+                <textarea id="resume_summary" name="resume_summary" rows="6" placeholder="Paste a short resume summary or leave empty"></textarea>
+              </div>
+
+              <div class="form-row">
+                <label for="max_questions">Number of Questions (fixed)</label>
+                <input type="text" id="max_questions" name="max_questions" value="5" />
+                <div class="muted" style="margin-top:6px">Set 0 for unlimited questions</div>
+              </div>
+
+              <div class="form-row">
+                <button type="submit">Start Interview</button>
+                <button type="reset" class="secondary">Clear</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="card" style="padding:14px;">
+                <h3 style="margin-top:0">How it works</h3>
+                <div class="muted">Create a session and answer adaptive interview questions. Get a final report with decision, role fit and improvement plan.</div>
+                <div style="margin-top:12px">
+                  <div class="badge">Dark Theme</div>
+                  <div class="badge" style="margin-left:8px">Adaptive Questions</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="footer">Built with your local `agent` package • Responsive dark UI</div>
+    </div>
+  </body>
+</html>

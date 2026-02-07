@@ -1,0 +1,422 @@
+[
+  {
+    "topic": "JWT Authentication",
+    "category": "Security",
+    "difficulty": "medium",
+    "must_include": ["Token structure (header.payload.signature)", "Secret key management", "Token expiration and refresh tokens", "Stateless authentication"],
+    "good_signals": ["Mentions signature verification", "Discusses token storage (localStorage vs cookies)", "Aware of XSS/CSRF risks", "Knows refresh token rotation"],
+    "red_flags": ["Stores sensitive data in token", "No mention of HTTPS", "Doesn't know about refresh tokens", "Thinks JWT is encryption"],
+    "followup_questions": ["How do you handle token revocation?", "Why is HTTPS critical for JWT?", "What's the difference between access and refresh tokens?", "How would you implement single sign-out across multiple services?"],
+    "scoring_rules": {
+      "clarity_keywords": ["signature", "stateless", "token structure", "verification"],
+      "technical_keywords": ["HS256", "RS256", "payload", "secret key", "expiration"],
+      "completeness_keywords": ["refresh token", "token rotation", "revocation", "storage"],
+      "dependency_keywords": ["HTTPS", "CORS", "XSS", "CSRF", "OAuth 2.0", "session management"]
+    }
+  },
+  {
+    "topic": "SQL Indexing",
+    "category": "DBMS",
+    "difficulty": "medium",
+    "must_include": ["B-tree and hash index types", "Query optimization with indices", "Trade-offs: read speed vs write cost", "Index selectivity and cardinality"],
+    "good_signals": ["Explains query execution plan analysis", "Knows index overhead on INSERT/UPDATE", "Discusses composite indices correctly", "Mentions full-table scans"],
+    "red_flags": ["Thinks indices make all queries faster", "No awareness of write performance cost", "Doesn't mention execution plans", "Can't explain index selection"],
+    "followup_questions": ["Why might an index slow down INSERT/UPDATE operations?", "How do you choose between single-column and composite indices?", "What's the difference between clustered and non-clustered indices?", "How do you identify missing indices?"],
+    "scoring_rules": {
+      "clarity_keywords": ["index type", "query plan", "selectivity", "cardinality"],
+      "technical_keywords": ["B-tree", "hash index", "composite index", "execution plan", "full scan"],
+      "completeness_keywords": ["trade-offs", "write cost", "read optimization", "overhead"],
+      "dependency_keywords": ["database normalization", "query optimization", "statistics", "EXPLAIN"]
+    }
+  },
+  {
+    "topic": "Caching Strategies",
+    "category": "System Design",
+    "difficulty": "medium",
+    "must_include": ["Cache invalidation problem", "LRU and other eviction policies", "Cache-aside vs write-through patterns", "Distributed cache (Redis/Memcached)"],
+    "good_signals": ["Understands cache coherence", "Discusses hit/miss ratio", "Knows consistency implications", "Mentions cache warming"],
+    "red_flags": ["No mention of invalidation strategy", "Doesn't understand consistency issues", "Thinks caching is always beneficial", "Can't name invalidation strategies"],
+    "followup_questions": ["How do you handle cache invalidation in a distributed system?", "What's the difference between cache-aside and write-through?", "How would you prevent cache stampede?", "Why is cache coherence harder with distributed caches?"],
+    "scoring_rules": {
+      "clarity_keywords": ["invalidation", "eviction", "consistency", "hit ratio"],
+      "technical_keywords": ["LRU", "TTL", "cache-aside", "write-through", "Redis"],
+      "completeness_keywords": ["distributed cache", "cache coherence", "stampede", "warming"],
+      "dependency_keywords": ["load balancing", "database scaling", "eventual consistency", "CDN"]
+    }
+  },
+  {
+    "topic": "Load Balancing",
+    "category": "System Design",
+    "difficulty": "medium",
+    "must_include": ["Load balancing algorithms (round-robin, least connections, hash-based)", "Health checks and failover", "Sticky sessions vs stateless design", "Layer 4 vs Layer 7 balancing"],
+    "good_signals": ["Discusses session affinity implications", "Knows sticky session drawbacks", "Mentions consistent hashing", "Understands health checks"],
+    "red_flags": ["No awareness of session problems", "Doesn't know failover mechanisms", "Can't differentiate L4 vs L7", "Thinks all algorithms are equivalent"],
+    "followup_questions": ["How would you implement consistent hashing for load balancing?", "What are the trade-offs of sticky sessions?", "When would you use Layer 7 over Layer 4?", "How do health checks prevent cascading failures?"],
+    "scoring_rules": {
+      "clarity_keywords": ["algorithm", "session affinity", "health check", "failover"],
+      "technical_keywords": ["round-robin", "least connections", "consistent hashing", "sticky session"],
+      "completeness_keywords": ["stateless design", "failover mechanism", "detection"],
+      "dependency_keywords": ["distributed systems", "fault tolerance", "session management", "horizontal scaling"]
+    }
+  },
+  {
+    "topic": "Microservices Architecture",
+    "category": "System Design",
+    "difficulty": "hard",
+    "must_include": ["Service decomposition strategy", "Inter-service communication (sync/async)", "Distributed transactions and saga pattern", "Service discovery and API gateway"],
+    "good_signals": ["Discusses eventual consistency", "Knows saga pattern for transactions", "Mentions circuit breakers", "Understands service mesh concepts"],
+    "red_flags": ["No mention of distributed transactions", "Thinks microservices solve all problems", "Doesn't understand async communication", "No awareness of complexity"],
+    "followup_questions": ["How would you handle a transaction spanning multiple services?", "What's the difference between choreography and orchestration in sagas?", "How do you prevent cascading failures?", "When should you NOT use microservices?"],
+    "scoring_rules": {
+      "clarity_keywords": ["decomposition", "communication", "transaction", "service discovery"],
+      "technical_keywords": ["saga pattern", "circuit breaker", "service mesh", "API gateway"],
+      "completeness_keywords": ["eventual consistency", "failover", "monitoring"],
+      "dependency_keywords": ["distributed transactions", "eventual consistency", "Docker", "Kubernetes", "monitoring"]
+    }
+  },
+  {
+    "topic": "Docker Containerization",
+    "category": "DevOps",
+    "difficulty": "medium",
+    "must_include": ["Docker image layers and Dockerfile optimization", "Container isolation (namespaces/cgroups)", "Docker networking and volume management", "Image registry and versioning"],
+    "good_signals": ["Understands layer caching", "Knows container resource limits", "Discusses image scanning", "Mentions multi-stage builds"],
+    "red_flags": ["Running application as root", "No image optimization", "Doesn't understand isolation", "Can't explain volumes"],
+    "followup_questions": ["Why should you avoid running containers as root?", "How does layer caching affect build speed?", "What's the purpose of multi-stage Docker builds?", "How do you minimize image size?"],
+    "scoring_rules": {
+      "clarity_keywords": ["image layer", "isolation", "networking", "volume"],
+      "technical_keywords": ["namespace", "cgroup", "Dockerfile", "multi-stage build"],
+      "completeness_keywords": ["optimization", "security", "versioning"],
+      "dependency_keywords": ["Kubernetes", "container security", "CI/CD", "image scanning"]
+    }
+  },
+  {
+    "topic": "Kubernetes Orchestration",
+    "category": "Cloud",
+    "difficulty": "hard",
+    "must_include": ["Pod, Service, Deployment concepts", "Scaling and autoscaling (HPA/VPA)", "Resource requests and limits", "Configuration management (ConfigMap/Secrets)"],
+    "good_signals": ["Discusses pod lifecycle", "Knows rolling updates", "Understands resource QoS", "Mentions service mesh integration"],
+    "red_flags": ["Doesn't understand Services", "No awareness of resource limits", "Can't explain Deployments", "No knowledge of scaling"],
+    "followup_questions": ["How does Kubernetes decide which pod to evict under memory pressure?", "What's the difference between a Deployment and a StatefulSet?", "How does HPA determine when to scale?", "How would you handle secrets securely in Kubernetes?"],
+    "scoring_rules": {
+      "clarity_keywords": ["pod", "service", "deployment", "scaling"],
+      "technical_keywords": ["HPA", "VPA", "QoS", "rolling update", "StatefulSet"],
+      "completeness_keywords": ["lifecycle", "resource management", "security"],
+      "dependency_keywords": ["Docker", "service mesh", "monitoring", "etcd"]
+    }
+  },
+  {
+    "topic": "REST API Design",
+    "category": "Web Dev",
+    "difficulty": "medium",
+    "must_include": ["HTTP methods and status codes", "Resource-oriented design and URIs", "Versioning strategies", "Error handling and response format"],
+    "good_signals": ["Follows REST principles strictly", "Discussions about HATEOAS", "Knows idempotency", "Mentions pagination/filtering"],
+    "red_flags": ["Mixes HTTP methods incorrectly", "No version control strategy", "Poor error reporting", "Not resource-oriented"],
+    "followup_questions": ["How do you handle API versioning in production?", "What's the difference between 400 and 422 status codes?", "Why is idempotency important for PUT?", "How would you implement pagination efficiently?"],
+    "scoring_rules": {
+      "clarity_keywords": ["HTTP method", "status code", "resource", "URI"],
+      "technical_keywords": ["REST principles", "idempotency", "HATEOAS", "versioning"],
+      "completeness_keywords": ["pagination", "filtering", "error handling"],
+      "dependency_keywords": ["authentication", "caching", "rate limiting", "API documentation"]
+    }
+  },
+  {
+    "topic": "Rate Limiting",
+    "category": "System Design",
+    "difficulty": "medium",
+    "must_include": ["Rate limiting algorithms (token bucket, leaky bucket, sliding window)", "Distributed rate limiting", "Graceful degradation", "Rate limit headers and responses"],
+    "good_signals": ["Understands distributed challenges", "Knows token bucket algorithm", "Discusses graceful degradation", "Mentions backpressure"],
+    "red_flags": ["No algorithm knowledge", "Doesn't consider distribution", "No graceful degradation strategy", "Doesn't handle burst traffic"],
+    "followup_questions": ["How do you implement rate limiting across multiple servers?", "What's the token bucket algorithm and why use it?", "How would you handle retry storms?", "What information should you send in rate limit headers?"],
+    "scoring_rules": {
+      "clarity_keywords": ["algorithm", "distributed", "token bucket", "degradation"],
+      "technical_keywords": ["token bucket", "leaky bucket", "sliding window", "backpressure"],
+      "completeness_keywords": ["burst traffic", "retry logic", "headers"],
+      "dependency_keywords": ["load balancing", "caching", "API gateway", "queue systems"]
+    }
+  },
+  {
+    "topic": "Concurrency and Threads",
+    "category": "OS",
+    "difficulty": "medium",
+    "must_include": ["Thread safety and synchronization primitives", "Deadlock conditions and prevention", "Thread pool patterns", "Memory visibility and volatile variables"],
+    "good_signals": ["Understands race conditions", "Knows lock-free solutions", "Discusses thread pool sizing", "Mentions memory barriers"],
+    "red_flags": ["Doesn't know synchronization", "No deadlock awareness", "Can't identify race conditions", "Thinks threads are always faster"],
+    "followup_questions": ["How do you detect and prevent deadlocks?", "What are the conditions for a deadlock?", "Why is volatile insufficient for thread safety?", "How do you size a thread pool?"],
+    "scoring_rules": {
+      "clarity_keywords": ["thread safety", "synchronization", "deadlock", "race condition"],
+      "technical_keywords": ["mutex", "semaphore", "volatile", "memory barrier"],
+      "completeness_keywords": ["lock-free", "thread pool", "visibility"],
+      "dependency_keywords": ["distributed systems", "synchronization", "performance optimization"]
+    }
+  },
+  {
+    "topic": "Deadlocks",
+    "category": "OS",
+    "difficulty": "medium",
+    "must_include": ["Four necessary conditions for deadlock", "Deadlock detection algorithms", "Prevention and avoidance strategies", "Resource allocation graphs"],
+    "good_signals": ["Mentions all 4 conditions explicitly", "Knows banker's algorithm", "Discusses ordering strategy", "Understands detection complexity"],
+    "red_flags": ["Can't list all 4 conditions", "No prevention strategy", "Doesn't know detection methods", "Ignores resource ordering"],
+    "followup_questions": ["Can you name all four conditions for deadlock?", "How would you prevent deadlock by breaking circular wait?", "What's the difference between deadlock prevention and avoidance?", "How expensive is deadlock detection?"],
+    "scoring_rules": {
+      "clarity_keywords": ["condition", "prevention", "detection", "avoidance"],
+      "technical_keywords": ["circular wait", "mutual exclusion", "banker's algorithm", "RAG"],
+      "completeness_keywords": ["detection algorithm", "prevention strategy"],
+      "dependency_keywords": ["concurrency", "synchronization", "resource allocation"]
+    }
+  },
+  {
+    "topic": "CAP Theorem",
+    "category": "Distributed Systems",
+    "difficulty": "hard",
+    "must_include": ["Consistency, Availability, Partition tolerance trade-offs", "Real-world implications for distributed systems", "Examples (MongoDB, Cassandra, etc.)", "Base model as alternative"],
+    "good_signals": ["Understands network partitions", "Knows examples of each choice", "Mentions eventual consistency", "Discusses PACELC theorem"],
+    "red_flags": ["Thinks CAP has three choices available", "Can't explain partition tolerance", "No real-world examples", "Doesn't understand tradeoffs"],
+    "followup_questions": ["Why must you choose at least 2 out of 3?", "What happens during a network partition?", "How does MongoDB choose differently than Cassandra?", "What is PACELC and how does it extend CAP?"],
+    "scoring_rules": {
+      "clarity_keywords": ["consistency", "availability", "partition tolerance", "tradeoff"],
+      "technical_keywords": ["CAP", "eventual consistency", "PACELC", "BASE model"],
+      "completeness_keywords": ["partition handling", "real examples", "implications"],
+      "dependency_keywords": ["distributed databases", "eventual consistency", "replication"]
+    }
+  },
+  {
+    "topic": "Database Normalization",
+    "category": "DBMS",
+    "difficulty": "medium",
+    "must_include": ["Normal forms (1NF, 2NF, 3NF, BCNF)", "Functional dependencies and keys", "Denormalization trade-offs", "Schema design principles"],
+    "good_signals": ["Explains each form correctly", "Understands denormalization", "Knows when to denormalize", "Discusses data anomalies"],
+    "red_flags": ["Confuses normal forms", "Doesn't understand functional dependencies", "No awareness of denormalization", "Poor schema design"],
+    "followup_questions": ["What's the difference between 2NF and 3NF?", "When would you intentionally denormalize?", "What is a transitive dependency?", "How does BCNF differ from 3NF?"],
+    "scoring_rules": {
+      "clarity_keywords": ["normal form", "functional dependency", "key", "anomaly"],
+      "technical_keywords": ["1NF", "2NF", "3NF", "BCNF", "denormalization"],
+      "completeness_keywords": ["transitive dependency", "trade-offs"],
+      "dependency_keywords": ["schema design", "database performance", "indexing"]
+    }
+  },
+  {
+    "topic": "Graph Algorithms",
+    "category": "DSA",
+    "difficulty": "hard",
+    "must_include": ["BFS and DFS traversal", "Shortest path algorithms (Dijkstra, Bellman-Ford)", "Cycle detection", "Topological sorting"],
+    "good_signals": ["Implements correctly from memory", "Discusses time/space complexity", "Knows appropriate algorithm selection", "Mentions edge cases"],
+    "red_flags": ["Confuses BFS/DFS", "Wrong complexity analysis", "Doesn't handle edge cases", "No algorithm selection justification"],
+    "followup_questions": ["When would you use Bellman-Ford over Dijkstra?", "How do you detect cycles in directed graphs?", "What's the time complexity of topological sort?", "How would you implement DFS iteratively?"],
+    "scoring_rules": {
+      "clarity_keywords": ["traversal", "shortest path", "cycle detection", "topological"],
+      "technical_keywords": ["BFS", "DFS", "Dijkstra", "Bellman-Ford", "Kahn's algorithm"],
+      "completeness_keywords": ["complexity analysis", "edge cases"],
+      "dependency_keywords": ["dynamic programming", "tree algorithms", "greedy algorithms"]
+    }
+  },
+  {
+    "topic": "Time Complexity Analysis",
+    "category": "DSA",
+    "difficulty": "medium",
+    "must_include": ["Big O, Omega, Theta notation", "Analysis of recursive algorithms", "Amortized complexity", "Master theorem"],
+    "good_signals": ["Correctly analyzes complex algorithms", "Understands amortization", "Applies master theorem correctly", "Discusses practical implications"],
+    "red_flags": ["Confuses Big O with Big Theta", "Can't analyze recursion", "No awareness of amortization", "Ignores constants arbitrarily"],
+    "followup_questions": ["How do you analyze the time complexity of a recursive algorithm?", "What is amortized complexity and when is it useful?", "How does the master theorem simplify complexity analysis?", "Why does Big O matter if constants are large?"],
+    "scoring_rules": {
+      "clarity_keywords": ["Big O", "complexity", "notation", "analysis"],
+      "technical_keywords": ["asymptotic", "amortized", "master theorem", "recurrence"],
+      "completeness_keywords": ["practical implications", "edge cases"],
+      "dependency_keywords": ["algorithm design", "optimization", "trade-offs"]
+    }
+  },
+  {
+    "topic": "Authentication vs Authorization",
+    "category": "Security",
+    "difficulty": "medium",
+    "must_include": ["Authentication mechanisms (passwords, MFA, biometric)", "Authorization models (RBAC, ABAC)", "OAuth 2.0 vs OIDC", "Access control implementation"],
+    "good_signals": ["Clear distinction between auth/authz", "Knows MFA types", "Understands OAuth 2.0 flows", "Discusses access control models"],
+    "red_flags": ["Confuses authentication with authorization", "No MFA awareness", "Doesn't know OAuth", "Poor access control understanding"],
+    "followup_questions": ["What's the difference between OAuth 2.0 and OpenID Connect?", "How would you implement role-based access control?", "What are the types of MFA?", "Why is OAuth 2.0 not an authentication protocol?"],
+    "scoring_rules": {
+      "clarity_keywords": ["authentication", "authorization", "OAuth", "RBAC"],
+      "technical_keywords": ["MFA", "OIDC", "access control", "JWT"],
+      "completeness_keywords": ["flows", "implementation"],
+      "dependency_keywords": ["JWT", "security", "password management", "encrypted channels"]
+    }
+  },
+  {
+    "topic": "XSS (Cross-Site Scripting)",
+    "category": "Security",
+    "difficulty": "medium",
+    "must_include": ["Stored, Reflected, and DOM-based XSS", "Attack vectors and prevention", "Content Security Policy (CSP)", "Input validation vs output encoding"],
+    "good_signals": ["Explains all three types correctly", "Knows CSP directives", "Understands output encoding necessity", "Mentions sanitization"],
+    "red_flags": ["Confuses XSS types", "No CSP knowledge", "Thinks input validation alone is sufficient", "No sanitization awareness"],
+    "followup_questions": ["What's the difference between stored and reflected XSS?", "How does Content Security Policy prevent XSS?", "Why is output encoding more reliable than input validation?", "How would you prevent DOM-based XSS?"],
+    "scoring_rules": {
+      "clarity_keywords": ["XSS type", "prevention", "CSP", "encoding"],
+      "technical_keywords": ["stored XSS", "reflected XSS", "DOM XSS", "output encoding"],
+      "completeness_keywords": ["sanitization", "CSP directives"],
+      "dependency_keywords": ["CSRF", "input validation", "security headers"]
+    }
+  },
+  {
+    "topic": "CSRF (Cross-Site Request Forgery)",
+    "category": "Security",
+    "difficulty": "medium",
+    "must_include": ["CSRF attack mechanics", "SameSite cookie attribute", "CSRF tokens and implementation", "GET vs POST security implications"],
+    "good_signals": ["Understands attack flow", "Knows SameSite modes (Strict/Lax/None)", "Implements tokens correctly", "Mentions double-submit cookies"],
+    "red_flags": ["Doesn't understand attack mechanism", "No SameSite awareness", "Token implementation is flawed", "Doesn't understand stateless solutions"],
+    "followup_questions": ["How does a CSRF attack work step-by-step?", "What are the differences between SameSite Strict and Lax?", "Why should CSRF tokens be different from authentication tokens?", "How would you implement CSRF protection in a stateless API?"],
+    "scoring_rules": {
+      "clarity_keywords": ["attack mechanism", "CSRF token", "SameSite", "prevention"],
+      "technical_keywords": ["SameSite Strict", "SameSite Lax", "double-submit", "token validation"],
+      "completeness_keywords": ["implementation", "stateless"],
+      "dependency_keywords": ["XSS", "cookies", "same-origin policy", "POST vs GET"]
+    }
+  },
+  {
+    "topic": "API Gateway Pattern",
+    "category": "System Design",
+    "difficulty": "medium",
+    "must_include": ["Request routing and composition", "Authentication and rate limiting", "Protocol translation", "API versioning at gateway level"],
+    "good_signals": ["Discusses gateway responsibilities", "Knows authentication delegation", "Understands composition pattern", "Mentions monitoring benefits"],
+    "red_flags": ["Treats gateway as load balancer only", "No authentication strategy", "Doesn't understand composition", "No versioning plan"],
+    "followup_questions": ["Should authentication happen at the gateway or per-service?", "How do you handle backward compatibility at the gateway?", "What's the difference between a gateway and a service mesh?", "How would you versioning multiple backend API versions?"],
+    "scoring_rules": {
+      "clarity_keywords": ["gateway", "routing", "composition", "authentication"],
+      "technical_keywords": ["request routing", "protocol translation", "rate limiting"],
+      "completeness_keywords": ["versioning", "monitoring"],
+      "dependency_keywords": ["microservices", "load balancing", "rate limiting", "service mesh"]
+    }
+  },
+  {
+    "topic": "Message Queues and Event-Driven Architecture",
+    "category": "System Design",
+    "difficulty": "hard",
+    "must_include": ["Queue vs Topic patterns (RabbitMQ, Kafka)", "Message ordering guarantees", "Dead letter queues and retry logic", "Event sourcing basics"],
+    "good_signals": ["Knows queue vs topic differences", "Discusses ordering guarantees", "Understands DLQ and retries", "Mentions event sourcing"],
+    "red_flags": ["Confuses queue and topic", "No ordering awareness", "Doesn't handle failed messages", "No event sourcing knowledge"],
+    "followup_questions": ["How does Kafka guarantee message ordering?", "What's the purpose of a dead letter queue?", "Why would you choose event sourcing?", "How do you prevent message loss in distributed systems?"],
+    "scoring_rules": {
+      "clarity_keywords": ["queue", "topic", "message", "event"],
+      "technical_keywords": ["Kafka", "RabbitMQ", "event sourcing", "DLQ"],
+      "completeness_keywords": ["ordering", "retry logic", "delivery guarantees"],
+      "dependency_keywords": ["distributed systems", "eventual consistency", "microservices"]
+    }
+  },
+  {
+    "topic": "Data Consistency Patterns",
+    "category": "Distributed Systems",
+    "difficulty": "hard",
+    "must_include": ["Strong vs eventual consistency", "Quorum reads/writes", "Vector clocks and CRDT", "Two-phase commit limitations"],
+    "good_signals": ["Understands consistency model trade-offs", "Knows quorum math", "Discusses CRDT use cases", "Aware of 2PC limitations"],
+    "red_flags": ["No consistency model understanding", "Can't explain quorum", "Doesn't know CRDTs", "Thinks 2PC is always viable"],
+    "followup_questions": ["Why is eventual consistency acceptable in distributed systems?", "How do vector clocks resolve causality?", "What are the limitations of two-phase commit?", "When would you use CRDTs?"],
+    "scoring_rules": {
+      "clarity_keywords": ["consistency", "eventual", "strong", "quorum"],
+      "technical_keywords": ["vector clock", "CRDT", "quorum", "2PC"],
+      "completeness_keywords": ["causality", "trade-offs"],
+      "dependency_keywords": ["replication", "CAP theorem", "distributed systems"]
+    }
+  },
+  {
+    "topic": "CDN (Content Delivery Network)",
+    "category": "System Design",
+    "difficulty": "medium",
+    "must_include": ["Edge nodes and geographic distribution", "Cache invalidation at CDN level", "Origin server interaction", "Performance benefits and metrics"],
+    "good_signals": ["Understands geographic advantage", "Knows cache invalidation strategies", "Discusses origin shield", "Mentions purging and versioning"],
+    "red_flags": ["Thinks CDN only for images", "No cache invalidation strategy", "Doesn't understand origin interaction", "No performance metrics"],
+    "followup_questions": ["How do CDN cache invalidation and purging work?", "What's an origin shield and why use it?", "How do you handle cache misses at the edge?", "What metrics indicate CDN effectiveness?"],
+    "scoring_rules": {
+      "clarity_keywords": ["edge node", "geographic", "cache", "invalidation"],
+      "technical_keywords": ["CDN", "origin shield", "edge cache", "purging"],
+      "completeness_keywords": ["performance metrics", "versioning"],
+      "dependency_keywords": ["caching", "load balancing", "HTTP caching"]
+    }
+  },
+  {
+    "topic": "SQL vs NoSQL Databases",
+    "category": "DBMS",
+    "difficulty": "medium",
+    "must_include": ["ACID vs BASE properties", "Schema flexibility implications", "Scalability differences", "Use case selection criteria"],
+    "good_signals": ["Explains ACID vs BASE clearly", "Knows schema-on-read benefits", "Understands horizontal vs vertical scaling", "Discusses sharding implications"],
+    "red_flags": ["No ACID/BASE understanding", "Thinks NoSQL removes consistency", "Doesn't understand schema evolution", "No sharding knowledge"],
+    "followup_questions": ["Why do NoSQL databases relax ACID?", "How does schema-on-read differ from schema-on-write?", "What are the challenges of sharding?", "When would you choose SQL over NoSQL?"],
+    "scoring_rules": {
+      "clarity_keywords": ["ACID", "BASE", "schema", "consistency"],
+      "technical_keywords": ["scalability", "sharding", "replication", "eventual consistency"],
+      "completeness_keywords": ["use cases", "trade-offs"],
+      "dependency_keywords": ["distributed systems", "CAP theorem", "data modeling"]
+    }
+  },
+  {
+    "topic": "Monitoring and Observability",
+    "category": "DevOps",
+    "difficulty": "medium",
+    "must_include": ["Metrics, Logs, and Traces (three pillars)", "SLIs, SLOs, and SLAs", "Alerting strategy and thresholds", "Tool selection (Prometheus, ELK, Jaeger)"],
+    "good_signals": ["Distinguishes metrics vs logs vs traces", "Understands SLI/SLO/SLA relationship", "Discusses alert fatigue", "Mentions distributed tracing"],
+    "red_flags": ["Confuses metrics with logs", "No SLO understanding", "Alert strategy is naive", "No distributed tracing knowledge"],
+    "followup_questions": ["What's the difference between SLO and SLA?", "How do you prevent alert fatigue?", "Why is distributed tracing important for microservices?", "What metrics matter most for your system?"],
+    "scoring_rules": {
+      "clarity_keywords": ["metrics", "logs", "traces", "SLO"],
+      "technical_keywords": ["SLI", "SLA", "alerting", "distributed tracing"],
+      "completeness_keywords": ["three pillars", "tool selection"],
+      "dependency_keywords": ["system design", "DevOps", "microservices"]
+    }
+  },
+  {
+    "topic": "CI/CD Pipeline Design",
+    "category": "DevOps",
+    "difficulty": "medium",
+    "must_include": ["Build, test, and deployment stages", "Artifact management", "Deployment strategies (blue-green, canary)", "Rollback procedures"],
+    "good_signals": ["Discusses all stages clearly", "Knows deployment strategies", "Understands artifact versioning", "Mentions automated testing"],
+    "red_flags": ["No deployment strategy", "Manual deployment processes", "No artifact versioning", "Poor rollback planning"],
+    "followup_questions": ["How would you implement blue-green deployment?", "What's the difference between canary and rolling deployments?", "How do you ensure artifact immutability?", "How would you handle failed deployments?"],
+    "scoring_rules": {
+      "clarity_keywords": ["pipeline", "deployment", "stage", "artifact"],
+      "technical_keywords": ["blue-green", "canary", "rolling", "rollback"],
+      "completeness_keywords": ["testing", "versioning", "strategies"],
+      "dependency_keywords": ["Docker", "Kubernetes", "testing", "monitoring"]
+    }
+  },
+  {
+    "topic": "Distributed Database Replication",
+    "category": "DBMS",
+    "difficulty": "hard",
+    "must_include": ["Master-slave vs master-master replication", "Synchronous vs asynchronous replication", "Conflict resolution strategies", "Replica lag and consistency"],
+    "good_signals": ["Knows replication modes", "Understands consistency implications", "Discusses conflict resolution", "Mentions lag window"],
+    "red_flags": ["Doesn't understand master-master", "No consistency awareness", "No conflict strategy", "Thinks replication is simple"],
+    "followup_questions": ["How do you handle write conflicts in master-master?", "What's the impact of replication lag?", "When would you use asynchronous replication despite lag?", "How do you prevent split-brain scenarios?"],
+    "scoring_rules": {
+      "clarity_keywords": ["replication", "master", "lag", "conflict"],
+      "technical_keywords": ["master-slave", "master-master", "synchronous", "asynchronous"],
+      "completeness_keywords": ["conflict resolution", "consistency"],
+      "dependency_keywords": ["distributed systems", "consistency", "failover"]
+    }
+  },
+  {
+    "topic": "Transaction Isolation Levels",
+    "category": "DBMS",
+    "difficulty": "medium",
+    "must_include": ["Read uncommitted, Read committed, Repeatable read, Serializable", "Dirty reads, Non-repeatable reads, Phantom reads", "Trade-offs between isolation and performance", "Locking mechanisms"],
+    "good_signals": ["Explains all four levels", "Knows all anomaly types", "Understands locking", "Discusses performance implications"],
+    "red_flags": ["Can't name all four levels", "Confuses anomalies", "No locking understanding", "Ignores performance trade-offs"],
+    "followup_questions": ["What anomalies can occur at read committed isolation?", "Why is serializable so expensive?", "How do databases implement repeatable read?", "What's the default isolation level in your database?"],
+    "scoring_rules": {
+      "clarity_keywords": ["isolation level", "anomaly", "dirty read", "phantom read"],
+      "technical_keywords": ["read uncommitted", "repeatable read", "serializable", "locking"],
+      "completeness_keywords": ["performance trade-offs", "locking mechanisms"],
+      "dependency_keywords": ["transactions", "concurrency", "database design"]
+    }
+  },
+  {
+    "topic": "Sharding Strategy",
+    "category": "DBMS",
+    "difficulty": "hard",
+    "must_include": ["Sharding key selection", "Range vs hash-based sharding", "Resharding and hotspot handling", "Query routing across shards"],
+    "good_signals": ["Discusses sharding key criteria", "Knows hash vs range", "Understands hotspot problems", "Mentions consistent hashing"],
+    "red_flags": ["No sharding key strategy", "Can't distinguish hash vs range", "No hotspot awareness", "Doesn't understand data skew"],
+    "followup_questions": ["How do you select a good sharding key?", "What happens when you need to reshard?", "How do you detect and handle hotspots?", "How would you route queries to correct shards?"],
+    "scoring_rules": {
+      "clarity_keywords": ["sharding key", "shard", "hotspot", "routing"],
+      "technical_keywords": ["hash sharding", "range sharding", "consistent hashing", "resharding"],
+      "completeness_keywords": ["hotspot handling", "data skew"],
+      "dependency_keywords": ["distributed systems", "scalability", "databases"]
+    }
+  }
+]

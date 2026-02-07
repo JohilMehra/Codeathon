@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Final Report</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <div class="header">
+          <div class="brand">
+            <div class="logo">AI</div>
+            <div>
+              <h1>Final Interview Report</h1>
+              <div class="muted">Candidate report and recommendations</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-size:1.1rem;font-weight:700">{{ report.candidate.name }}</div>
+              <div class="muted">Role: {{ report.candidate.role }}</div>
+            </div>
+            <div>
+              {% set decision = report.decision.decision %}
+              {% if decision == 'Hire' %}
+                <div class="decision hire">HIRE</div>
+              {% elif decision == 'Hold' %}
+                <div class="decision hold">HOLD</div>
+              {% else %}
+                <div class="decision reject">REJECT</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <h4 style="margin:0">Score Averages</h4>
+            <div class="score-grid" style="margin-top:10px">
+              {% for metric, score in report.aggregates.score_averages.items() %}
+                <div class="score"><div class="muted">{{ metric.replace('_',' ').title() }}</div><div style="font-weight:700">{{ '%.2f'|format(score) }}</div></div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <h4>Improvement Plan</h4>
+            <ol>
+              {% for item in report.improvement_plan %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ol>
+          </div>
+
+          <div style="margin-top:12px">
+            <h4>Interview Turns</h4>
+            <div class="turns">
+              <table style="width:100%;border-collapse:collapse">
+                <thead>
+                  <tr style="text-align:left;color:var(--muted)">
+                    <th>#</th><th>Topic</th><th>Question</th><th>Answer (truncated)</th><th>Score</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for t in report.interview_turns %}
+                    <tr style="border-top:1px solid rgba(255,255,255,0.03);">
+                      <td style="padding:8px">{{ t.turn_number }}</td>
+                      <td style="padding:8px">{{ t.topic }}</td>
+                      <td style="padding:8px">{{ t.question }}</td>
+                      <td style="padding:8px">{{ t.answer[:140] }}{% if t.answer|length > 140 %}...{% endif %}</td>
+                      <td style="padding:8px">{{ '%.2f'|format(t.scores|default({})['technical_accuracy']|default(0)) }}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <a href="/api/report/{{ session_id }}"><button class="secondary">Download JSON Report</button></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

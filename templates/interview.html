@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interview - AI Agent</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <div class="header">
+          <div class="brand">
+            <div class="logo">AI</div>
+            <div>
+              <h1>Interview Session</h1>
+              <div class="muted">Session: {{ session_id }}</div>
+            </div>
+          </div>
+
+          <div class="flex">
+            <a href="/report/{{ session_id }}"><button class="secondary">View Final Report</button></a>
+          </div>
+        </div>
+
+        {% if error %}
+        <div class="card" style="margin-bottom:12px;background:#2b1111;color:#ffd2d2">
+          {{ error }}
+        </div>
+        {% endif %}
+
+        <div class="grid">
+          <div>
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div>
+                  <div class="topic-badge">{{ question.topic }}</div>
+                  <div style="margin-top:8px;font-weight:600">{{ question.question }}</div>
+                </div>
+                <div class="badge">{{ question.difficulty }}</div>
+              </div>
+
+              {% if not complete %}
+              <form action="/submit-answer" method="post" style="margin-top:12px">
+                <input type="hidden" name="session_id" value="{{ session_id }}" />
+                <input type="hidden" name="question" value="{{ question.question }}" />
+                <div class="form-row">
+                  <label for="answer">Your Answer</label>
+                  <textarea id="answer" name="answer" rows="8" required></textarea>
+                </div>
+                <div class="form-row">
+                  <button type="submit">Submit Answer</button>
+                </div>
+              </form>
+              {% else %}
+              <div style="margin-top:12px;padding:14px;background:#071428;border-radius:8px">
+                <h3 style="margin:0">Interview Complete</h3>
+                <div class="muted" style="margin-top:8px">You have reached the configured question limit for this session.</div>
+                <div style="margin-top:12px" class="flex">
+                  <a href="/report/{{ session_id }}"><button>View Final Report</button></a>
+                  <a href="/interview/{{ session_id }}"><button class="secondary">Stay (review)</button></a>
+                </div>
+              </div>
+              {% endif %}
+            </div>
+
+            {% if remaining is not none %}
+              <div style="margin-top:10px;color:var(--muted)">Questions remaining: {{ remaining }}</div>
+            {% endif %}
+
+            {% if evaluation %}
+            <div class="card" style="margin-top:12px">
+              <h3 style="margin-top:0">Evaluation</h3>
+              <div class="score-grid">
+                <div class="score"><div class="muted">Clarity</div><div style="font-weight:700">{{ evaluation.scores.clarity }}</div></div>
+                <div class="score"><div class="muted">Accuracy</div><div style="font-weight:700">{{ evaluation.scores.technical_accuracy }}</div></div>
+                <div class="score"><div class="muted">Completeness</div><div style="font-weight:700">{{ evaluation.scores.completeness }}</div></div>
+                <div class="score"><div class="muted">Depth</div><div style="font-weight:700">{{ evaluation.scores.depth }}</div></div>
+                <div class="score"><div class="muted">Evidence</div><div style="font-weight:700">{{ evaluation.scores.evidence }}</div></div>
+                <div class="score"><div class="muted">Confidence</div><div style="font-weight:700">{{ evaluation.scores.confidence }}</div></div>
+              </div>
+
+              <div style="margin-top:12px">
+                <strong>STAR Missing Parts:</strong>
+                {% if evaluation.star.missing_parts %}
+                  <div class="muted">{{ evaluation.star.missing_parts | join(", ") }}</div>
+                {% else %}
+                  <div class="muted">None</div>
+                {% endif %}
+              </div>
+
+              <div style="margin-top:12px">
+                <strong>Weaknesses:</strong>
+                {% if evaluation.weaknesses %}
+                  {% for w in evaluation.weaknesses %}
+                    <div class="weakness">{{ w }}</div>
+                  {% endfor %}
+                {% else %}
+                  <div class="muted">None detected</div>
+                {% endif %}
+              </div>
+
+              <div style="margin-top:12px">
+                <strong>Missing Dependencies:</strong>
+                {% if evaluation.missing_dependencies %}
+                  <div class="muted">{{ evaluation.missing_dependencies | join(", ") }}</div>
+                {% else %}
+                  <div class="muted">None</div>
+                {% endif %}
+              </div>
+
+              <div style="margin-top:12px">
+                <strong>AI Risk Score:</strong>
+                <div class="muted">{{ evaluation.anti_cheat.risk_score }} / 100</div>
+              </div>
+            </div>
+            {% endif %}
+          </div>
+
+          <div>
+            <div class="card">
+              <h3 style="margin-top:0">Session Summary</h3>
+              <div class="muted">Use the panel to review turn summaries and quick metrics.</div>
+              {% if evaluation %}
+                <div style="margin-top:10px">
+                  <div><strong>Last Topic:</strong> {{ evaluation.topic }}</div>
+                  <div><strong>Aggregate Score:</strong> {{ '%.2f'|format(evaluation.aggregate_score) }} / 5</div>
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="card" style="margin-top:12px">
+              <h4 style="margin-top:0">Actions</h4>
+              <div style="margin-top:8px">
+                <a href="/report/{{ session_id }}"><button class="secondary">View Final Report</button></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
